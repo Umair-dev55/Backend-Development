@@ -38,4 +38,17 @@ app.delete("/notes/:index", (req, res) => {
   });
 });
 
+//patch
+
+app.patch("/notes/:index", (req, res) => {
+  const index = req.params.index;
+  const description = req.body.description;
+  const title = req.body.title;
+  notes[index].description = description;
+  notes[index].title = title;
+  res.send(200).json({
+    message: "Notes Patched Sucessfully",
+  });
+});
+
 module.exports = app;
